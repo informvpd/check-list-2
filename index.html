@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Чек-лист выполненных работ</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            -webkit-tap-highlight-color: rgba(0,0,0,0);
+            -webkit-touch-callout: none;
+        }
+
+        body {
+            background-color: #f5f2e9;
+            background-image: url("data:image/svg+xml,%3Csvg width='500' height='500' viewBox='0 0 500 500' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='40' y='60' font-size='32' fill='%23d9c7a7' fill-opacity='0.12'%3E🎓%3C/text%3E%3Ctext x='180' y='100' font-size='28' fill='%23d9c7a7' fill-opacity='0.12'%3E📚%3C/text%3E%3Ctext x='320' y='50' font-size='36' fill='%23d9c7a7' fill-opacity='0.12'%3E✏️%3C/text%3E%3Ctext x='460' y='90' font-size='30' fill='%23d9c7a7' fill-opacity='0.12'%3E📖%3C/text%3E%3Ctext x='70' y='170' font-size='34' fill='%23d9c7a7' fill-opacity='0.12'%3E🎨%3C/text%3E%3Ctext x='210' y='210' font-size='32' fill='%23d9c7a7' fill-opacity='0.12'%3E📝%3C/text%3E%3Ctext x='350' y='160' font-size='38' fill='%23d9c7a7' fill-opacity='0.12'%3E👨‍🎓%3C/text%3E%3Ctext x='60' y='300' font-size='34' fill='%23d9c7a7' fill-opacity='0.12'%3E📒%3C/text%3E%3Ctext x='200' y='340' font-size='36' fill='%23d9c7a7' fill-opacity='0.12'%3E🖋️%3C/text%3E%3Ctext x='340' y='290' font-size='32' fill='%23d9c7a7' fill-opacity='0.12'%3E📌%3C/text%3E%3Ctext x='480' y='330' font-size='34' fill='%23d9c7a7' fill-opacity='0.12'%3E🎬%3C/text%3E%3Ctext x='30' y='440' font-size='30' fill='%23d9c7a7' fill-opacity='0.12'%3E📐%3C/text%3E%3Ctext x='170' y='480' font-size='34' fill='%23d9c7a7' fill-opacity='0.12'%3E📎%3C/text%3E%3Ctext x='310' y='430' font-size='32' fill='%23d9c7a7' fill-opacity='0.12'%3E👨‍💻%3C/text%3E%3Ctext x='450' y='470' font-size='36' fill='%23d9c7a7' fill-opacity='0.12'%3E👩‍💻%3C/text%3E%3Ctext x='80' y='380' font-size='30' fill='%23d9c7a7' fill-opacity='0.12'%3E📊%3C/text%3E%3Ctext x='220' y='40' font-size='34' fill='%23d9c7a7' fill-opacity='0.12'%3E🔍%3C/text%3E%3Ctext x='360' y='380' font-size='32' fill='%23d9c7a7' fill-opacity='0.12'%3E💡%3C/text%3E%3Ctext x='40' y='220' font-size='36' fill='%23d9c7a7' fill-opacity='0.12'%3E📋%3C/text%3E%3Ctext x='180' y='140' font-size='30' fill='%23d9c7a7' fill-opacity='0.12'%3E✅%3C/text%3E%3Ctext x='320' y='240' font-size='34' fill='%23d9c7a7' fill-opacity='0.12'%3E🎯%3C/text%3E%3Ctext x='460' y='190' font-size='32' fill='%23d9c7a7' fill-opacity='0.12'%3E🧠%3C/text%3E%3Ctext x='100' y='480' font-size='28' fill='%23d9c7a7' fill-opacity='0.12'%3E🌟%3C/text%3E%3Ctext x='240' y='270' font-size='34' fill='%23d9c7a7' fill-opacity='0.12'%3E💼%3C/text%3E%3Ctext x='380' y='70' font-size='32' fill='%23d9c7a7' fill-opacity='0.12'%3E🏆%3C/text%3E%3Ctext x='20' y='120' font-size='36' fill='%23d9c7a7' fill-opacity='0.12'%3E🎮%3C/text%3E%3Ctext x='160' y='400' font-size='30' fill='%23d9c7a7' fill-opacity='0.12'%3E📹%3C/text%3E%3Ctext x='300' y='350' font-size='34' fill='%23d9c7a7' fill-opacity='0.12'%3E💻%3C/text%3E%3Ctext x='440' y='280' font-size='32' fill='%23d9c7a7' fill-opacity='0.12'%3E🔧%3C/text%3E%3Ctext x='120' y='30' font-size='28' fill='%23d9c7a7' fill-opacity='0.12'%3E👩‍🎓%3C/text%3E%3Ctext x='260' y='450' font-size='34' fill='%23d9c7a7' fill-opacity='0.12'%3E📁%3C/text%3E%3Ctext x='400' y='130' font-size='30' fill='%23d9c7a7' fill-opacity='0.12'%3E🎨%3C/text%3E%3Ctext x='280' y='100' font-size='36' fill='%23d9c7a7' fill-opacity='0.12'%3E📖%3C/text%3E%3Ctext x='420' y='420' font-size='32' fill='%23d9c7a7' fill-opacity='0.12'%3E✏️%3C/text%3E%3C/svg%3E");
+            color: #3a2c1a;
+            padding: 20px;
+            min-height: 100vh;
+            line-height: 1.6;
+            -webkit-text-size-adjust: 100%;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(255, 253, 245, 0.95);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(139, 115, 85, 0.15);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #e8d9bc;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+        }
+
+        .container::before {
+            content: "👨‍🎓👩‍🎓🎓📚✏️📖🎨📝📒🖋️📌🎬";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            font-size: 90px;
+            opacity: 0.05;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 0;
+            pointer-events: none;
+            letter-spacing: 15px;
+            line-height: 1;
+            word-break: break-all;
+            text-align: center;
+            padding: 20px;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        h1 {
+            color: #2a6b1e;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 34px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .subtitle {
+            color: #8b5a2b;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 22px;
+            font-weight: 600;
+            padding-bottom: 15px;
+            border-bottom: 3px dashed #d4b886;
+            position: relative;
+            z-index: 1;
+        }
+
+        .instruction-text {
+            color: #5a4528;
+            text-align: center;
+            font-size: 18px;
+            font-style: italic;
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: rgba(248, 245, 240, 0.7);
+            border-radius: 12px;
+            position: relative;
+            z-index: 1;
+            line-height: 1.5;
+        }
+
+        .checklist {
+            background-color: #fffef9;
+            border-radius: 20px;
+            padding: 25px;
+            border: 2px solid #e8d9bc;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 20px 18px;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #f9f4e8, #f5efdf);
+            border-radius: 15px;
+            border-left: 6px solid #8bc34a;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+            -webkit-tap-highlight-color: rgba(0,0,0,0);
+        }
+
+        .checklist-item:hover {
+            background: linear-gradient(to right, #f5efdf, #f1e9d5);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+        }
+
+        .checklist-item.completed {
+            border-left-color: #4caf50;
+            background: linear-gradient(to right, #f0f8e9, #e8f5e9);
+        }
+
+        .item-number {
+            background: linear-gradient(145deg, #8b5a2b, #6d4621);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 18px;
+            font-weight: bold;
+            flex-shrink: 0;
+            font-size: 18px;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.1);
+        }
+
+        .item-text {
+            flex-grow: 1;
+            font-size: 19px;
+            color: #3a2c1a;
+            font-weight: 500;
+        }
+
+        .checkbox-container {
+            position: relative;
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+        }
+
+        .checkbox-input {
+            opacity: 0;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .checkbox-custom {
+            width: 32px;
+            height: 32px;
+            border: 3px solid #c5a880;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .checkbox-input:checked + .checkbox-custom {
+            background-color: #4caf50;
+            border-color: #4caf50;
+            box-shadow: 0 3px 6px rgba(76, 175, 80, 0.3);
+        }
+
+        .checkbox-input:checked + .checkbox-custom::after {
+            content: "✓";
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .checkbox-input:focus + .checkbox-custom {
+            box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.3);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(58, 44, 26, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 20px;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            transform: translateZ(0);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: linear-gradient(to bottom, #fffef9, #f9f4e8);
+            border-radius: 24px;
+            padding: 45px;
+            max-width: 550px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            transform: translateY(30px);
+            transition: transform 0.4s ease;
+            border: 3px solid #e8d9bc;
+            -webkit-overflow-scrolling: touch;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .modal-icon {
+            font-size: 70px;
+            margin-bottom: 25px;
+        }
+
+        .modal-title {
+            color: #2a6b1e;
+            font-size: 30px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .modal-text {
+            color: #5a4528;
+            font-size: 20px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .modal-close {
+            background: linear-gradient(145deg, #4caf50, #3d8b40);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 35px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 600;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            min-height: 50px;
+            -webkit-appearance: none;
+            appearance: none;
+            -webkit-tap-highlight-color: rgba(0,0,0,0);
+            position: relative;
+            z-index: 1;
+            transform: translateZ(0);
+        }
+
+        .modal-close:hover, .modal-close:active {
+            background: linear-gradient(145deg, #3d8b40, #2e6b31);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+                border-radius: 20px;
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+            
+            .subtitle {
+                font-size: 20px;
+                margin-bottom: 12px;
+            }
+            
+            .instruction-text {
+                font-size: 16px;
+                padding: 12px;
+                margin-bottom: 25px;
+            }
+            
+            .checklist {
+                padding: 20px;
+                border-radius: 18px;
+            }
+            
+            .checklist-item {
+                padding: 18px 15px;
+            }
+            
+            .item-text {
+                font-size: 17px;
+            }
+            
+            .item-number {
+                width: 32px;
+                height: 32px;
+                font-size: 16px;
+            }
+            
+            .modal {
+                padding: 35px 25px;
+            }
+            
+            .modal-title {
+                font-size: 26px;
+            }
+            
+            .modal-text {
+                font-size: 18px;
+            }
+            
+            .container::before {
+                font-size: 70px;
+                letter-spacing: 10px;
+            }
+            
+            .modal-close {
+                padding: 14px 25px;
+                font-size: 17px;
+                min-height: 48px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+            
+            .checklist-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .item-number {
+                margin-bottom: 12px;
+            }
+            
+            .checkbox-container {
+                align-self: flex-end;
+                margin-top: 12px;
+            }
+            
+            .container::before {
+                font-size: 50px;
+                letter-spacing: 8px;
+            }
+            
+            .instruction-text {
+                font-size: 15px;
+            }
+            
+            .modal-close {
+                padding: 12px 20px;
+                font-size: 16px;
+                min-height: 45px;
+                width: 100%;
+                max-width: 200px;
+            }
+            
+            .modal {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Чек-лист выполненных работ</h1>
+        <div class="subtitle">Творческое задание №2. Создание видеоклипа на основе одной картинки, сгенерированной нейросетью
+    </div>
+        
+        <div class="instruction-text">
+            Отметь выполненные этапы работы. Так ты сможешь выполнить задание полностью, ничего не упустив, и получить максимальный балл.
+        </div>
+        
+        <div class="checklist">
+            <div class="checklist-item" id="item1">
+                <div class="item-number">1</div>
+                <div class="item-text">Сгенерировать изображение своего аватара размером 16:9</div>
+                <div class="checkbox-container">
+                    <input type="checkbox" class="checkbox-input" id="check1">
+                    <div class="checkbox-custom"></div>
+                </div>
+            </div>
+            
+            <div class="checklist-item" id="item2">
+                <div class="item-number">2</div>
+                <div class="item-text">Сгенерировать 5 видео (приветствие + 4 хобби) по изображению</div>
+                <div class="checkbox-container">
+                    <input type="checkbox" class="checkbox-input" id="check2">
+                    <div class="checkbox-custom"></div>
+                </div>
+            </div>
+            
+            <div class="checklist-item" id="item3">
+                <div class="item-number">3</div>
+                <div class="item-text">Смонтировать видеоклип в видеоредакторе</div>
+                <div class="checkbox-container">
+                    <input type="checkbox" class="checkbox-input" id="check3">
+                    <div class="checkbox-custom"></div>
+                </div>
+            </div>
+            
+<div class="checklist-item" id="item4">
+                <div class="item-number">4</div>
+                <div class="item-text">Записать озвучку голосом либо сгенерировать речь по тексту</div>
+                <div class="checkbox-container">
+                    <input type="checkbox" class="checkbox-input" id="check4">
+                    <div class="checkbox-custom"></div>
+                </div>
+            </div>
+
+            <div class="checklist-item" id="item5">
+                <div class="item-number">5</div>
+                <div class="item-text">Сохранить видеоклип на своем устройстве</div>
+                <div class="checkbox-container">
+                    <input type="checkbox" class="checkbox-input" id="check5">
+                    <div class="checkbox-custom"></div>
+                </div>
+            </div>
+
+            <div class="checklist-item" id="item6">
+                <div class="item-number">6</div>
+                <div class="item-text">Видеофайл загрузить на свой ЯндексДиск</div>
+                <div class="checkbox-container">
+                    <input type="checkbox" class="checkbox-input" id="check6">
+                    <div class="checkbox-custom"></div>
+                </div>
+            </div>
+            
+            <div class="checklist-item" id="item7">
+                <div class="item-number">7</div>
+                <div class="item-text">Преподавателю на проверку предоставить ссылку на файл с вашего ЯндексДиска</div>
+                <div class="checkbox-container">
+                    <input type="checkbox" class="checkbox-input" id="check7">
+                    <div class="checkbox-custom"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Модальное окно завершения -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-icon">🎉</div>
+            <h2 class="modal-title">Молодец! Задание выполнено!</h2>
+            <p class="modal-text">Ты успешно завершил все этапы работы. Результат можно отправлять на проверку преподавателю.</p>
+            <button class="modal-close" id="modalClose">Понятно</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkboxes = document.querySelectorAll('.checkbox-input');
+            const modalOverlay = document.getElementById('modalOverlay');
+            const modalClose = document.getElementById('modalClose');
+            
+            // Очищаем localStorage при загрузке, чтобы не было сохраненных галочек
+            localStorage.clear();
+            
+            // Сбрасываем все чекбоксы
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            
+            // Функция для скрытия модального окна завершения
+            window.hideCompletionModal = function() {
+                modalOverlay.classList.remove('active');
+            };
+            
+            // Обновляем состояние элементов списка
+            function updateItemState(checkbox, itemId) {
+                const checklistItem = document.getElementById(itemId);
+                if (checkbox.checked) {
+                    checklistItem.classList.add('completed');
+                } else {
+                    checklistItem.classList.remove('completed');
+                }
+            }
+            
+            // Проверяем, все ли чекбоксы отмечены
+            function checkAllCompleted() {
+                const allChecked = Array.from(checkboxes).every(checkbox => checkbox.checked);
+                return allChecked;
+            }
+            
+            // Показываем модальное окно завершения
+            function showCompletionModal() {
+                modalOverlay.classList.add('active');
+            }
+            
+            // Простой обработчик для кнопки закрытия окна завершения
+            modalClose.onclick = function() {
+                modalOverlay.classList.remove('active');
+                return false;
+            };
+            
+            // Закрытие по клику на оверлей
+            modalOverlay.onclick = function(e) {
+                if (e.target === modalOverlay) {
+                    modalOverlay.classList.remove('active');
+                }
+            };
+            
+            // Обработчики для чекбоксов
+            checkboxes.forEach((checkbox, index) => {
+                const itemId = `item${index + 1}`;
+                
+                // Обработчик изменения состояния
+                checkbox.addEventListener('change', function() {
+                    updateItemState(checkbox, itemId);
+                    
+                    // Сохраняем состояние в localStorage
+                    if (checkbox.checked) {
+                        localStorage.setItem(`practical-work-1-checkbox-${index+1}`, 'checked');
+                    } else {
+                        localStorage.setItem(`practical-work-1-checkbox-${index+1}`, 'unchecked');
+                    }
+                    
+                    // Проверяем, все ли задания выполнены
+                    if (checkAllCompleted()) {
+                        // Показываем модальное окно через небольшую задержку
+                        setTimeout(showCompletionModal, 300);
+                    }
+                });
+            });
+            
+            // Закрытие модального окна по клавише Esc
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    if (modalOverlay.classList.contains('active')) {
+                        modalOverlay.classList.remove('active');
+                    }
+                }
+            });
+            
+            // Для iOS Safari - используем более простой подход
+            // Добавляем обработчики событий напрямую
+            modalClose.addEventListener('click', hideCompletionModal);
+            
+            // Простой обработчик для touch
+            modalClose.addEventListener('touchend', function(e) {
+                e.preventDefault();
+                hideCompletionModal();
+                return false;
+            });
+        });
+    </script>
+</body>
+</html>
